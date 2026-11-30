@@ -8,6 +8,7 @@ Personal portfolio developed to showcase my professional experience, technical s
 - React
 - TypeScript
 - Tailwind CSS
+- Motion
 - Lucide React
 - React Icons
 
@@ -15,11 +16,14 @@ Personal portfolio developed to showcase my professional experience, technical s
 
 - Responsive design
 - Dark theme
+- Smooth animations and transitions
+- Scroll-based animations
 - About me
 - Technical skills
 - Professional experience
 - Projects showcase
 - Contact section
+- Multilingual support (Portuguese and English)
 
 ## 🛠️ Getting Started
 
@@ -43,9 +47,13 @@ npm run dev
 
 Open http://localhost:3000 in your browser.
 
+## 🌐 Live Demo
+
+[matheus-webdev.vercel.app](https://matheus-webdev.vercel.app/)
+
 ## 📂 Project Status
 
-🚧 In Development
+✅ Finished
 
 ## 👨‍💻 Author
 
@@ -53,4 +61,4 @@ Open http://localhost:3000 in your browser.
 
 - GitHub: [@matheusFredericods](https://github.com/matheusFredericods)
 - LinkedIn: [Matheus Santos](https://www.linkedin.com/in/matheus-santos-webdev/)
-- Portfolio: Coming soon.
+- Portfolio: [matheus-webdev.vercel.app](https://matheus-webdev.vercel.app/)
