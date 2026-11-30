@@ -1,32 +1,94 @@
 "use client";
 
 import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
 import { useLanguage } from "../contexts/LanguageContext";
 import { translations } from "../translations";
 
 export default function Projects() {
   const { language } = useLanguage();
   const t = translations[language];
+  const shouldReduceMotion = useReducedMotion();
+
+  const fadeUp = {
+    hidden: {
+      opacity: 0,
+      y: shouldReduceMotion ? 0 : 35,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: shouldReduceMotion ? 0 : 1.1,
+        ease: "easeOut" as const,
+      },
+    },
+  };
+
+  const imageAnimation = {
+    hidden: {
+      opacity: 0,
+      scale: shouldReduceMotion ? 1 : 0.94,
+    },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: {
+        duration: shouldReduceMotion ? 0 : 1.3,
+        ease: "easeOut" as const,
+      },
+    },
+  };
+
+  const projectAnimation = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: shouldReduceMotion ? 0 : 0.2,
+      },
+    },
+  };
 
   return (
     <section id="projetos" className="bg-bg-primary text-text-primary">
       <div className="mx-auto max-w-6xl px-6 py-20">
         {/* CABEÇALHO */}
-        <div className="mb-12">
-          <h2 className="text-5xl font-normal uppercase leading-none md:text-6xl">
+        <motion.div
+          className="mb-12"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={projectAnimation}
+        >
+          <motion.h2
+            variants={fadeUp}
+            className="text-5xl font-normal uppercase leading-none md:text-6xl"
+          >
             {t.projects.title}
-          </h2>
+          </motion.h2>
 
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-text-secondary">
+          <motion.p
+            variants={fadeUp}
+            className="mt-3 max-w-md text-sm leading-relaxed text-text-secondary"
+          >
             {t.projects.description}
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
         {/* LISTA DE PROJETOS */}
         <div className="flex flex-col gap-12">
           {/* PROJETO 01 - SIMULADOR DE EMPRÉSTIMO */}
-          <article className="grid grid-cols-1 items-center gap-8 pb-12 md:grid-cols-2">
-            <div className=" flex aspect-square w-full max-w-md items-center justify-center rounded-xl bg-card p-6 md:p-8">
+          <motion.article
+            className="grid grid-cols-1 items-center gap-8 pb-12 md:grid-cols-2"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={projectAnimation}
+          >
+            <motion.div
+              variants={imageAnimation}
+              className="flex aspect-square w-full max-w-md items-center justify-center rounded-xl bg-card p-6 md:p-8"
+            >
               <div className="relative aspect-video w-full overflow-hidden rounded-lg">
                 <Image
                   src="/images/projeto-simulador.png"
@@ -35,9 +97,9 @@ export default function Projects() {
                   className="object-contain"
                 />
               </div>
-            </div>
+            </motion.div>
 
-            <div className="flex flex-col gap-5">
+            <motion.div variants={fadeUp} className="flex flex-col gap-5">
               <div>
                 <span className="text-sm text-primary">
                   {t.projects.projectLabel} 01
@@ -87,12 +149,21 @@ export default function Projects() {
                   {t.projects.viewProject} ↗
                 </a>
               </div>
-            </div>
-          </article>
+            </motion.div>
+          </motion.article>
 
           {/* PROJETO 02 - LACREI SAÚDE */}
-          <article className="grid grid-cols-1 items-center gap-8 pt-12 md:grid-cols-2">
-            <div className="flex aspect-square w-full max-w-md items-center justify-center rounded-xl bg-card p-6 md:p-8">
+          <motion.article
+            className="grid grid-cols-1 items-center gap-8 pt-12 md:grid-cols-2"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={projectAnimation}
+          >
+            <motion.div
+              variants={imageAnimation}
+              className="flex aspect-square w-full max-w-md items-center justify-center rounded-xl bg-card p-6 md:p-8"
+            >
               <div className="relative aspect-video w-full overflow-hidden rounded-lg">
                 <Image
                   src="/images/lacrei-saude.png"
@@ -101,9 +172,9 @@ export default function Projects() {
                   className="object-contain"
                 />
               </div>
-            </div>
+            </motion.div>
 
-            <div className="flex flex-col gap-5">
+            <motion.div variants={fadeUp} className="flex flex-col gap-5">
               <div>
                 <span className="text-sm text-primary">
                   {t.projects.projectLabel} 02
@@ -144,12 +215,21 @@ export default function Projects() {
                   {t.projects.viewProject} ↗
                 </a>
               </div>
-            </div>
-          </article>
+            </motion.div>
+          </motion.article>
 
           {/* PROJETO 03 - DASHBOARD */}
-          <article className="grid grid-cols-1 items-center gap-8 pt-12 md:grid-cols-2">
-            <div className="flex aspect-square w-full max-w-md items-center justify-center rounded-xl bg-card p-6 md:p-8">
+          <motion.article
+            className="grid grid-cols-1 items-center gap-8 pt-12 md:grid-cols-2"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={projectAnimation}
+          >
+            <motion.div
+              variants={imageAnimation}
+              className="flex aspect-square w-full max-w-md items-center justify-center rounded-xl bg-card p-6 md:p-8"
+            >
               <div className="relative aspect-video w-full overflow-hidden rounded-lg">
                 <Image
                   src="/images/dashboard.jpeg"
@@ -158,9 +238,9 @@ export default function Projects() {
                   className="object-contain"
                 />
               </div>
-            </div>
+            </motion.div>
 
-            <div className="flex flex-col gap-5">
+            <motion.div variants={fadeUp} className="flex flex-col gap-5">
               <div>
                 <span className="text-sm text-primary">
                   {t.projects.projectLabel} 03
@@ -209,8 +289,8 @@ export default function Projects() {
                   {t.projects.viewProject} ↗
                 </a>
               </div>
-            </div>
-          </article>
+            </motion.div>
+          </motion.article>
         </div>
       </div>
     </section>
