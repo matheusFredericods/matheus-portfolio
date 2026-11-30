@@ -1,35 +1,40 @@
+"use client";
+
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import Image from "next/image";
+import { useLanguage } from "../contexts/LanguageContext";
+import { translations } from "../translations";
 
 export default function Hero() {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   return (
     <section
       id="inicio"
       className="min-h-screen bg-bg-primary border-b border-border-divider text-text-primary"
     >
-      <div className="mx-auto grid min-h-screen max-w-6xl grid-cols-1 items-center gap-12 px-6 pt-10 pb-24 md:grid-cols-[1.2fr_0.8fr] md:pt-0">
+      <div className="mx-auto grid min-h-screen max-w-6xl grid-cols-1 items-center gap-12 px-6 pt-36 pb-24 md:grid-cols-[1.2fr_0.8fr] md:pt-36">
         {/* LADO ESQUERDO */}
         <div className="flex w-full min-w-0 flex-col items-start">
-          {/* Título */}
+          {/* TÍTULO */}
           <h1 className="text-[clamp(3.5rem,7vw,101px)] leading-[0.85] tracking-tight">
-            <span className="block">OLÁ, EU SOU</span>
-            <span className="block">MATHEUS SANTOS.</span>
+            <span className="block">{t.hero.greeting}</span>
+            <span className="block">{t.hero.name}</span>
           </h1>
 
-          {/* Descrição */}
+          {/* DESCRIÇÃO */}
           <p className="mt-3 max-w-lg text-base leading-relaxed text-text-secondary">
-            Desenvolvedor Full Stack apaixonado por tecnologia, criando
-            aplicações web modernas, acessíveis e funcionais. Sempre buscando
-            aprender, evoluir e transformar ideias em soluções digitais.
+            {t.hero.description}
           </p>
 
-          {/* Ações */}
+          {/* AÇÕES */}
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <a
               href="#contato"
               className="flex items-center gap-5 rounded-full bg-primary px-6 py-3 font-semibold text-natural-black transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              ENTRE EM CONTATO
+              {t.hero.contactButton}
               <span aria-hidden="true">●</span>
             </a>
 

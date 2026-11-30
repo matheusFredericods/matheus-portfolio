@@ -1,18 +1,24 @@
+"use client";
+
 import Image from "next/image";
+import { useLanguage } from "../contexts/LanguageContext";
+import { translations } from "../translations";
 
 export default function Projects() {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   return (
     <section id="projetos" className="bg-bg-primary text-text-primary">
       <div className="mx-auto max-w-6xl px-6 py-20">
         {/* CABEÇALHO */}
         <div className="mb-12">
           <h2 className="text-5xl font-normal uppercase leading-none md:text-6xl">
-            Projetos em Destaque
+            {t.projects.title}
           </h2>
 
           <p className="mt-3 max-w-md text-sm leading-relaxed text-text-secondary">
-            Conheça alguns dos projetos que desenvolvi, demonstrando minhas
-            habilidades em desenvolvimento Full Stack.
+            {t.projects.description}
           </p>
         </div>
 
@@ -20,7 +26,6 @@ export default function Projects() {
         <div className="flex flex-col gap-12">
           {/* PROJETO 01 - SIMULADOR DE EMPRÉSTIMO */}
           <article className="grid grid-cols-1 items-center gap-8 pb-12 md:grid-cols-2">
-            {/* IMAGEM DO PROJETO */}
             <div className=" flex aspect-square w-full max-w-md items-center justify-center rounded-xl bg-card p-6 md:p-8">
               <div className="relative aspect-video w-full overflow-hidden rounded-lg">
                 <Image
@@ -32,22 +37,19 @@ export default function Projects() {
               </div>
             </div>
 
-            {/* INFORMAÇÕES */}
             <div className="flex flex-col gap-5">
               <div>
-                <span className="text-sm text-primary">PROJETO 01</span>
+                <span className="text-sm text-primary">
+                  {t.projects.projectLabel} 01
+                </span>
 
-                <h3 className="mt-2 text-3xl">
-                  Simulador de Empréstimo Consignado
-                </h3>
+                <h3 className="mt-2 text-3xl">{t.projects.loanTitle}</h3>
               </div>
 
               <p className="text-sm leading-relaxed text-text-secondary">
-                Aplicação web desenvolvida para simular empréstimos consignados,
-                com cálculos e integração entre front-end e back-end.
+                {t.projects.loanDescription}
               </p>
 
-              {/* TECNOLOGIAS */}
               <div className="flex flex-wrap gap-2">
                 {[
                   "React",
@@ -66,7 +68,6 @@ export default function Projects() {
                 ))}
               </div>
 
-              {/* LINKS */}
               <div className="flex items-center gap-5">
                 <a
                   href="https://github.com/matheusFredericods/simulador-emprestimo-consignado"
@@ -83,7 +84,7 @@ export default function Projects() {
                   rel="noopener noreferrer"
                   className="border-b border-primary pb-1 font-semibold text-primary transition-colors hover:text-primary-hover"
                 >
-                  VER PROJETO ↗
+                  {t.projects.viewProject} ↗
                 </a>
               </div>
             </div>
@@ -91,7 +92,6 @@ export default function Projects() {
 
           {/* PROJETO 02 - LACREI SAÚDE */}
           <article className="grid grid-cols-1 items-center gap-8 pt-12 md:grid-cols-2">
-            {/* IMAGEM DO PROJETO */}
             <div className="flex aspect-square w-full max-w-md items-center justify-center rounded-xl bg-card p-6 md:p-8">
               <div className="relative aspect-video w-full overflow-hidden rounded-lg">
                 <Image
@@ -103,21 +103,19 @@ export default function Projects() {
               </div>
             </div>
 
-            {/* INFORMAÇÕES */}
             <div className="flex flex-col gap-5">
               <div>
-                <span className="text-sm text-primary">PROJETO 02</span>
+                <span className="text-sm text-primary">
+                  {t.projects.projectLabel} 02
+                </span>
 
-                <h3 className="mt-2 text-3xl">Lacrei Saúde</h3>
+                <h3 className="mt-2 text-3xl">{t.projects.lacreiTitle}</h3>
               </div>
 
               <p className="text-sm leading-relaxed text-text-secondary">
-                Atuação voluntária no desenvolvimento front-end da plataforma
-                Lacrei Saúde, contribuindo com melhorias de responsividade,
-                acessibilidade e experiência do usuário.
+                {t.projects.lacreiDescription}
               </p>
 
-              {/* TECNOLOGIAS */}
               <div className="flex flex-wrap gap-2">
                 {[
                   "Next.js",
@@ -136,7 +134,6 @@ export default function Projects() {
                 ))}
               </div>
 
-              {/* LINK */}
               <div className="flex items-center gap-5">
                 <a
                   href="https://lacreisaude.com.br/"
@@ -144,7 +141,72 @@ export default function Projects() {
                   rel="noopener noreferrer"
                   className="border-b border-primary pb-1 font-semibold text-primary transition-colors hover:text-primary-hover"
                 >
-                  VER PROJETO ↗
+                  {t.projects.viewProject} ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          {/* PROJETO 03 - DASHBOARD */}
+          <article className="grid grid-cols-1 items-center gap-8 pt-12 md:grid-cols-2">
+            <div className="flex aspect-square w-full max-w-md items-center justify-center rounded-xl bg-card p-6 md:p-8">
+              <div className="relative aspect-video w-full overflow-hidden rounded-lg">
+                <Image
+                  src="/images/dashboard.jpeg"
+                  alt="Dashboard moderno"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-5">
+              <div>
+                <span className="text-sm text-primary">
+                  {t.projects.projectLabel} 03
+                </span>
+
+                <h3 className="mt-2 text-3xl">{t.projects.dashboardTitle}</h3>
+              </div>
+
+              <p className="text-sm leading-relaxed text-text-secondary">
+                {t.projects.dashboardDescription}
+              </p>
+
+              <div className="flex flex-wrap gap-2">
+                {[
+                  "Next.js",
+                  "TypeScript",
+                  "Tailwind CSS",
+                  "Shadcn/ui",
+                  "Vercel",
+                ].map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-border-primary px-3 py-1 text-xs text-text-secondary"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-5">
+                <a
+                  href="https://github.com/matheusFredericods/Dashboard"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border-b border-primary pb-1 font-semibold text-primary transition-colors hover:text-primary-hover"
+                >
+                  GITHUB ↗
+                </a>
+
+                <a
+                  href="https://dashboard-matheus.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border-b border-primary pb-1 font-semibold text-primary transition-colors hover:text-primary-hover"
+                >
+                  {t.projects.viewProject} ↗
                 </a>
               </div>
             </div>

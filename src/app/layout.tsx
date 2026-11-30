@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, Manrope } from "next/font/google";
+import { LanguageProvider } from "../contexts/LanguageContext";
 import "./globals.css";
 
 const bebasNeue = Bebas_Neue({
@@ -26,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body className={`${bebasNeue.variable} ${manrope.variable} antialiased`}>
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );
